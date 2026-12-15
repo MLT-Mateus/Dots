@@ -163,6 +163,7 @@ configs:
       ALTER DATABASE postgres SET "app.settings.jwt_exp" TO '3600';
   routes:
     content: |
+      map_hash_bucket_size 512;
       map $$http_apikey $$allowed { default 0; include /run/dots/keys.map; }
       map $$http_authorization $$bearer { "" "Bearer $$http_apikey"; default $$http_authorization; }
       server {
