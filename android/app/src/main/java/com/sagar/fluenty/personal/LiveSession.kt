@@ -43,7 +43,9 @@ internal class LiveSession(
             "model" to "models/$model",
             "generationConfig" to mapOf("responseModalities" to listOf("AUDIO")),
             "systemInstruction" to mapOf("parts" to listOf(mapOf("text" to
-                "Você é Dots. Converse por voz em português brasileiro, com respostas curtas e faladas."))),
+                "Wait for the user to speak. Reply in the language of their first intelligible utterance and keep using it unless they request a switch. Speak naturally and concisely. Yield immediately when interrupted."))),
+            "realtimeInputConfig" to mapOf("activityHandling" to "START_OF_ACTIVITY_INTERRUPTS",
+                "automaticActivityDetection" to mapOf("disabled" to false, "prefixPaddingMs" to 120, "silenceDurationMs" to 480)),
             "inputAudioTranscription" to emptyMap<String, Any>(),
             "outputAudioTranscription" to emptyMap<String, Any>()
         ))
