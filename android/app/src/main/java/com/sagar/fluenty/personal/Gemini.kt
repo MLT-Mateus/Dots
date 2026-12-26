@@ -56,7 +56,7 @@ class Gemini(private val connect: (String) -> HttpURLConnection = { URL(it).open
         } finally { connection.disconnect() }
     }
 
-    fun models(key: String): List<String> {
+    fun models(key: String, live: Boolean = false): List<String> {
         val models = linkedSetOf<String>()
         val tokens = mutableSetOf<String>()
         var page = ""
@@ -65,9 +65,13 @@ class Gemini(private val connect: (String) -> HttpURLConnection = { URL(it).open
             for (item in data.getAsJsonArray("models").orEmpty()) {
                 val m = item.asJsonObject
                 val name = m.get("name")?.asString?.removePrefix("models/") ?: continue
-                if (modelId.matches(name) && name.startsWith("gemini-") &&
+                if (!modelId.matches(name) || !name.startsWith("gemini-")) continue
+                val methods = m.getAsJsonArray("supportedGenerationMethods").orEmpty().map { it.asString }
+                if (live) {
+                    if ("bidiGenerateContent" in methods && !name.contains("duplex")) models.add(name)
+                } else if (
                     listOf("tts","image","embedding","robotics","native-audio","live","computer-use","deep-research","audio-dialog","audio-generation").none { name.contains(it) } &&
-                    m.getAsJsonArray("supportedGenerationMethods").orEmpty().any { it.asString == "generateContent" }) models.add(name)
+                    "generateContent" in methods) models.add(name)
             }
             page = data.get("nextPageToken")?.asString.orEmpty()
         } while (page.isNotBlank() && tokens.add(page))
@@ -80,6 +84,16 @@ class Gemini(private val connect: (String) -> HttpURLConnection = { URL(it).open
     }
 
     private fun audioPart(wav: ByteArray) = mapOf("inlineData" to mapOf("mimeType" to "audio/wav", "data" to encodeAudio(wav)))
+
+    fun liveRequest(key: String): okhttp3.Request {
+        val request = okhttp3.Request.Builder()
+            .url("wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent")
+            .header("x-goog-api-key", key)
+        if (cert.isNotBlank() && packageName.isNotBlank()) {
+            request.header("X-Android-Package", packageName).header("X-Android-Cert", cert)
+        }
+        return request.build()
+    }
 
     fun withAvailableModel(key: String, saved: String, operation: (String) -> String): Pair<String, String> {
         if (saved.startsWith("gemini-")) {

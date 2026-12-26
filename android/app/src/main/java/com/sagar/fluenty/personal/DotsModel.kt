@@ -38,6 +38,11 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
     var configuring by mutableStateOf(false); private set
     var keyError by mutableStateOf(""); private set
     private var configuration: Job? = null
+    private var callJob: Job? = null
+    var inCall by mutableStateOf(false); private set
+    var callStatus by mutableStateOf(""); private set
+    var heard by mutableStateOf(""); private set
+    var spoken by mutableStateOf(""); private set
     init {
         launch { refresh() }
         if (hasKey && selected.isBlank()) updateKey("")
@@ -86,7 +91,9 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
     private suspend fun configure(input: String) {
         val key = input.trim().ifEmpty { prefs.get("API_KEY").orEmpty() }
         val found=withContext(Dispatchers.IO){api.models(key)}
-        val model = found.firstOrNull() ?: error("Esta chave não retornou modelos de conversa.")
+        val model = found.firstOrNull().orEmpty()
+        if (model.isEmpty() && withContext(Dispatchers.IO) { api.models(key, live = true) }.isEmpty())
+            error("Esta chave não retornou modelos de conversa ou de voz ao vivo.")
         currentCoroutineContext().ensureActive()
         prefs.save("API_KEY",key)
         hasKey=true
@@ -109,6 +116,62 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
         return text
     }
     fun editDraft(text: String) { draft = text.take(8000) }
+    fun startCall() {
+        if (inCall || busy || configuring || !hasKey || chat?.head?.mode != "live") return
+        if (chat?.messages?.isNotEmpty() == true) chat = archive.create("live")
+        heard = ""
+        spoken = ""
+        notice = ""
+        callStatus = "Conectando ao Gemini…"
+        inCall = true
+        callJob = viewModelScope.launch {
+            try {
+                val key = prefs.get("API_KEY").orEmpty()
+                val models = withContext(Dispatchers.IO) { api.models(key, live = true) }
+                require(models.isNotEmpty()) { "Sua chave não retornou um modelo compatível com Gemini Live." }
+                val session = LiveSession(openAudio = {
+                    PhoneCallAudio(getApplication()) { viewModelScope.launch { stopCall() } }
+                })
+                val request = api.liveRequest(key)
+                for (model in models.take(3)) {
+                    try {
+                        session.run(request, model, { callStatus = it }, { user, ai ->
+                            heard += user
+                            spoken += ai
+                        }, ::saveCallTurn)
+                        break
+                    } catch (e: LiveSetupRejected) {
+                        if (model == models.take(3).last()) throw e
+                    }
+                }
+            } catch (e: CancellationException) { throw e }
+            catch (e: Exception) { notice = when (e) {
+                is java.net.UnknownHostException -> "Confira a conexão com a internet."
+                else -> e.localizedMessage ?: "A chamada foi interrompida."
+            } }
+            finally {
+                withContext(NonCancellable) {
+                    try { saveCallTurn(); refresh() }
+                    catch (_: Exception) { notice = "Não foi possível salvar a transcrição no aparelho." }
+                    finally { inCall = false; callStatus = ""; callJob = null }
+                }
+            }
+        }
+    }
+    private suspend fun saveCallTurn() {
+        val existing = chat ?: return
+        val turn = listOf(Message("user", heard.trim()), Message("model", spoken.trim())).filter { it.text.isNotEmpty() }
+        if (turn.isEmpty()) return
+        val title = if (existing.messages.isEmpty()) turn.first().text.take(56) else existing.head.title
+        val updated = Chat(existing.head.copy(title = title, updated = System.currentTimeMillis()), existing.messages + turn)
+        withContext(NonCancellable + Dispatchers.IO) { archive.save(updated) }
+        chat = updated
+        heard = ""
+        spoken = ""
+    }
+    fun stopCall() {
+        if (inCall) { callStatus = "Encerrando…"; callJob?.cancel() }
+    }
     fun discardRecording() { if (!busy) pendingRecording = null }
     fun transcribe(sample: ByteArray) = launch {
         pendingRecording = sample
@@ -146,6 +209,7 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
         refresh()
     }
     fun leaveChat(){if(!busy){
+        if (inCall) { stopCall(); return }
         if(page=="settings" && chat!=null){page="chat";notice="";return}
         home();launch { refresh() }
     }}

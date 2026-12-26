@@ -25,7 +25,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import kotlinx.coroutines.delay
 import java.util.Locale
 
-private val modes=mapOf("chat" to "Conversação","english" to "Praticar inglês","pronunciation" to "Pronúncia")
+private val modes=mapOf("live" to "Voz ao vivo","chat" to "Conversação","english" to "Praticar inglês","pronunciation" to "Pronúncia")
 // Sizes are the actual compressed file lengths.
 private fun storage(bytes:Long)=if(bytes<1024) "$bytes B" else if(bytes<1048576) String.format(Locale.getDefault(),"%.1f KB",bytes/1024.0) else String.format(Locale.getDefault(),"%.1f MB",bytes/1048576.0)
 
@@ -43,7 +43,7 @@ private fun storage(bytes:Long)=if(bytes<1024) "$bytes B" else if(bytes<1048576)
         if(vm.notice.isNotBlank())Text(vm.notice,Modifier.padding(vertical=8.dp),color=MaterialTheme.colorScheme.primary)
         when(vm.page){
             "settings"->Settings(vm)
-            "chat"->ChatPage(vm, lifecycle)
+            "chat"->if (vm.chat?.head?.mode == "live") LivePage(vm, lifecycle) else ChatPage(vm, lifecycle)
             else->LazyColumn(verticalArrangement=Arrangement.spacedBy(10.dp)){
                 item{Text("Nova conversa",style=MaterialTheme.typography.titleLarge)}
                 items(modes.toList()){ (mode,label)->OutlinedButton({vm.new(mode)},Modifier.fillMaxWidth(),enabled=!vm.busy){Text(label)} }
