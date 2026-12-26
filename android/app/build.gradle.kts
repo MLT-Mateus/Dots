@@ -1,5 +1,3 @@
-import com.android.build.gradle.internal.cxx.configure.gradleLocalProperties
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -11,11 +9,11 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.sagar.fluenty"
+        applicationId = "cloud.insideforged.dots"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "0.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -26,15 +24,6 @@ android {
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
-            )
-        }
-        debug {
-            buildConfigField(
-                "String", "GEMINI_API_KEY_DEBUG",
-                gradleLocalProperties(
-                    projectRootDir = rootDir,
-                    providers = rootProject.providers
-                ).getProperty("GEMINI_API_KEY_DEBUG")
             )
         }
     }
@@ -72,13 +61,6 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
 
-    // Ai
-    implementation(libs.generativeai)
-
-
-    //SharedPreference
     implementation(libs.androidx.security.crypto)
-
-    // Gson
     implementation(libs.gson)
 }

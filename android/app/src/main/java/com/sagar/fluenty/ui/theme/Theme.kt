@@ -1,6 +1,6 @@
 package com.sagar.fluenty.ui.theme
 
-import android.app.Activity
+import androidx.compose.ui.graphics.Color
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -12,15 +12,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = Color(0xFF65D8CC),
+    secondary = Color(0xFFB4CCC6),
+    tertiary = Color(0xFFD9C4A0)
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+    primary = Color(0xFF006B65),
+    secondary = Color(0xFF3F625B),
+    tertiary = Color(0xFF675737)
 
     /* Other default colors to override
     background = Color(0xFFFFFBFE),

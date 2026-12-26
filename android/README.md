@@ -1,50 +1,17 @@
-# Fluenty: Your AI-Powered English Assistant
+# Dots pessoal para Android
 
-## **Key Features: **
+Baixe o APK assinado na [página de versões do Dots](https://github.com/MLT-Mateus/Dots/releases). O aplicativo requer Android 7 ou superior, um bloqueio de tela configurado e conexão com a internet para conversar com o Gemini.
 
-* **English Speaking Practice:** Enhance your fluency and confidence with AI feedback and suggestions. Start a normal conversation and AI will make sure your grammar is correct.
-  
+1. Abra o APK no celular e conclua a instalação. Ao abrir o Dots, toque em **Desbloquear no aparelho** e confirme sua credencial do Android.
+2. Em **Ajustes**, cole sua chave do [Google AI Studio](https://aistudio.google.com/apikey), toque em **Verificar chave e listar modelos** e selecione um modelo. Para pronúncia, escolha um modelo Gemini com suporte a entrada de áudio.
+3. Volte à tela inicial. Abra **Conversa pessoal**, **Praticar inglês** ou **Pronúncia**. O Dots pede acesso ao microfone quando você usa gravação ou ditado.
 
-https://github.com/user-attachments/assets/b5f7e629-c9c0-445a-b06e-b9825c7d0709
+A chave é salva com o Android Keystore. O Google recebe o contexto recente da conversa e a gravação que você decidir enviar. Aplicam-se as cotas e tarifas do seu projeto. O ditado e a leitura em voz alta usam os serviços de voz instalados no aparelho.
 
+Cada conversa ocupa um arquivo GZIP na área privada do app. O histórico mostra o tamanho dos arquivos e permite excluir uma conversa ou todas de uma vez. A gravação para avaliação de pronúncia é temporária. Quem puder confirmar a credencial de bloqueio do aparelho poderá abrir o aplicativo.
 
-* **Pronunciation Practice:** Improve your pronunciation with AI-powered feedback, Random words will be suggested to pronounce and AI will give you feedback with a score.
-  
+## Desenvolvimento
 
-https://github.com/user-attachments/assets/2005223d-a4a6-4258-99f2-1915c41e00f5
+Use JDK 17 e Android SDK 35. Na pasta `android`, execute `./gradlew :app:testDebugUnitTest :app:assembleRelease` (no Windows, `gradlew.bat`). O artefato de release precisa ser assinado para instalação e a mesma chave de assinatura é necessária para atualizar uma instalação existente.
 
-
-* **Multi-Model Support:** Option to select different Gemini Models from Setting. Note that Different models can generate whole different responses. 
-
-> NOTE: I am using Gemini API to generate responses, and the correctness of the responses is completely dependent on the Model.
-
-## **Getting Started:**
-
-1. **Download:** Download the latest APK from this [Link](https://github.com/Sagar0-0/Fluenty/releases/download/1.0.0/Fluenty.apk).
-2. **Install:** Install the APK on your Android device.
-3. **Add API Key:** Go to settings and Add your Gemini test API key(Generate if you don't have it).
-
-## **Usage:**
-
-1. **Launch the App:** Open the Fluenty app.
-2. **Start Practicing:** Begin practicing your English speaking and pronunciation skills.
-
-
-## **Technical Stack/Libraries/APIs:**
-
-* **Jetpack Compose:** Modern UI toolkit for building Android apps.
-* **MediaPlayer:** MediaPlayer class can be used to control the playback of audio/ video files and streams.
-* **MediaRecorder:** Used to record audio and video.
-* **EncryptedSharedPreferences:** An implementation of SharedPreferences that encrypts keys and values.
-* **GenerativeModel:** A facilitator for a given multimodal model. (Model used: "Gemini-1.5-pro-002")
-* **SpeechRecognizer:** Recognizes User Speech and returns a String Result.
-* **TextToSpeech:** Uses Android TTS service and reads the AI responses.
-* **Coroutines:** Asynchronous programming framework for non-blocking operations.
-
-## **Contributing:**
-
-We welcome contributions to improve Fluenty. Feel free to fork the repository and submit pull requests.
-
-**License:**
-
-This project is licensed under the MIT License.
+Derivado de [Fluenty, de Sagar0-0 e colaboradores](https://github.com/Sagar0-0/Fluenty/tree/c411b484aca373b985bbef5736ccc97c5a82f1e0). O [README original](README.upstream.md) declara a licença MIT. O [aviso de licença](app/src/main/assets/NOTICE.txt) acompanha o APK.
