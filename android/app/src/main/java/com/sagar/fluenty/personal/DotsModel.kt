@@ -11,24 +11,37 @@ import kotlinx.coroutines.*
 import java.io.File
 import java.security.MessageDigest
 
-class DotsModel(app: Application): AndroidViewModel(app) {
-    private val prefs=EncryptedSharedPreferencesManagerImpl(app)
-    private val archive=ChatArchive(File(app.noBackupFilesDir,"chats")) { temp,target -> Os.rename(temp.path,target.path) }
+private fun androidGemini(app: Application): Gemini {
     @Suppress("DEPRECATION")
-    private val cert=app.packageManager.getPackageInfo(app.packageName,PackageManager.GET_SIGNATURES).signatures?.firstOrNull()?.let {
+    val cert=app.packageManager.getPackageInfo(app.packageName,PackageManager.GET_SIGNATURES).signatures?.firstOrNull()?.let {
         MessageDigest.getInstance("SHA-1").digest(it.toByteArray()).joinToString("") { b->"%02X".format(b) }
     }.orEmpty()
-    private val api=Gemini(packageName=app.packageName,cert=cert)
+    return Gemini(packageName=app.packageName,cert=cert)
+}
+
+class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app) {
+    constructor(app: Application) : this(app, androidGemini(app))
+    private val prefs=EncryptedSharedPreferencesManagerImpl(app)
+    private val archive=ChatArchive(File(app.noBackupFilesDir,"chats")) { temp,target -> Os.rename(temp.path,target.path) }
     var entries by mutableStateOf(emptyList<Entry>()); private set
     var chat by mutableStateOf<Chat?>(null); private set
     var page by mutableStateOf("home"); private set
     var notice by mutableStateOf(""); private set
     var busy by mutableStateOf(false); private set
-    var models by mutableStateOf(emptyList<String>()); private set
     var selected by mutableStateOf(prefs.get("MODEL").orEmpty()); private set
     var hasKey by mutableStateOf(!prefs.get("API_KEY").isNullOrBlank()); private set
     private var lastWav:ByteArray?=null
-    init { launch { refresh() } }
+    var draft by mutableStateOf(""); private set
+    var pendingRecording by mutableStateOf<ByteArray?>(null); private set
+    var transcribing by mutableStateOf(false); private set
+    var keyInput by mutableStateOf(""); private set
+    var configuring by mutableStateOf(false); private set
+    var keyError by mutableStateOf(""); private set
+    private var configuration: Job? = null
+    init {
+        launch { refresh() }
+        if (hasKey && selected.isBlank()) updateKey("")
+    }
 
     private fun launch(block:suspend ()->Unit){
         if(busy)return
@@ -41,7 +54,7 @@ class DotsModel(app: Application): AndroidViewModel(app) {
     }
     private suspend fun refresh(){entries=withContext(Dispatchers.IO){archive.list()}}
     fun message(text:String){notice=text}
-    fun home(){if(!busy){page="home";chat=null;lastWav=null;notice=""}}
+    fun home(){if(!busy){page="home";chat=null;lastWav=null;draft="";pendingRecording=null;notice=""}}
     fun settings(){if(!busy){page="settings";notice=""}}
     fun new(mode:String){if(!busy){chat=archive.create(mode);page="chat";lastWav=null;notice=""}}
     fun open(id:String)=launch {chat=withContext(Dispatchers.IO){archive.load(id)};lastWav=null;page="chat"}
@@ -49,21 +62,68 @@ class DotsModel(app: Application): AndroidViewModel(app) {
         try{withContext(Dispatchers.IO){ids.forEach(archive::delete)}}finally{refresh()}
         notice="Histórico atualizado."
     }
-    fun discover(input:String)=launch {
-        val key=input.trim().ifEmpty{prefs.get("API_KEY").orEmpty()}
-        val found=withContext(Dispatchers.IO){api.models(key)}
-        require(found.isNotEmpty()){"Esta chave não retornou modelos de conversa."}
-        val changed=key!=prefs.get("API_KEY")
-        prefs.save("API_KEY",key);hasKey=true;models=found
-        if(changed || selected !in found){selected="";prefs.save("MODEL","")}
-        notice="Chave verificada. Selecione o modelo que deseja usar."
+    fun updateKey(input: String) {
+        configuration?.cancel()
+        keyInput = input
+        keyError = ""
+        notice = ""
+        configuring = input.isNotBlank() || (hasKey && selected.isBlank())
+        if (!configuring) return
+        configuration = viewModelScope.launch {
+            try {
+                delay(900)
+                configure(input)
+                keyInput = ""
+            } catch (e: CancellationException) { throw e }
+            catch (e: Exception) {
+                keyError = when (e) {
+                    is java.net.UnknownHostException, is java.net.SocketTimeoutException -> "Sem resposta do Google. Confira a conexão e tente novamente."
+                    else -> e.localizedMessage ?: "Falha ao verificar a chave."
+                }
+            } finally { if (isActive) configuring = false }
+        }
     }
-    fun select(name:String){if(name in models){selected=name;prefs.save("MODEL",name);notice="Modelo salvo."}}
-    fun forget(){if(!busy){prefs.save("API_KEY","");prefs.save("MODEL","");selected="";hasKey=false;models=emptyList();notice="Chave removida deste aparelho."}}
+    private suspend fun configure(input: String) {
+        val key = input.trim().ifEmpty { prefs.get("API_KEY").orEmpty() }
+        val found=withContext(Dispatchers.IO){api.models(key)}
+        val model = found.firstOrNull() ?: error("Esta chave não retornou modelos de conversa.")
+        currentCoroutineContext().ensureActive()
+        prefs.save("API_KEY",key)
+        hasKey=true
+        saveModel(model)
+        notice="Gemini conectado."
+    }
+    private fun saveModel(name: String) {
+        prefs.save("MODEL", name)
+        selected = name
+    }
+    fun forget(){if(!busy){prefs.save("API_KEY","");saveModel("");hasKey=false;updateKey("");notice="Chave removida deste aparelho."}}
+    private suspend fun generate(operation: (String, String) -> String): String {
+        val key = prefs.get("API_KEY").orEmpty()
+        require(key.isNotBlank()) { "Cole sua chave do Gemini em Ajustes." }
+        val cached = selected
+        val (model, text) = withContext(Dispatchers.IO) {
+            api.withAvailableModel(key, cached) { model -> operation(key, model) }
+        }
+        if (model != selected) saveModel(model)
+        return text
+    }
+    fun editDraft(text: String) { draft = text.take(8000) }
+    fun discardRecording() { if (!busy) pendingRecording = null }
+    fun transcribe(sample: ByteArray) = launch {
+        pendingRecording = sample
+        transcribing = true
+        try {
+            val text = generate { key, model -> api.transcribe(key, model, sample) }
+            val combined = listOf(draft.trimEnd(), text).filter { it.isNotEmpty() }.joinToString(" ")
+            require(combined.length <= 8000) { "Encurte o rascunho antes de acrescentar esta gravação." }
+            draft = combined
+            pendingRecording = null
+        } finally { transcribing = false }
+    }
     fun send(text:String,wav:ByteArray?=null,retry:Boolean=false)=launch {
         val existing=chat ?: return@launch
-        val key=prefs.get("API_KEY").orEmpty()
-        require(key.isNotBlank() && selected.isNotBlank()){"Verifique sua chave e escolha um modelo em Ajustes."}
+        require(hasKey){"Cole sua chave do Gemini em Ajustes."}
         val clean=text.trim()
         if(!retry)require(clean.isNotBlank()&&clean.length<=8000){"Digite até 8.000 caracteres."}
         var current=existing
@@ -74,16 +134,20 @@ class DotsModel(app: Application): AndroidViewModel(app) {
             val pending=current
             withContext(Dispatchers.IO){archive.save(pending)}
             chat=current
+            draft=""
         } else if(existing.messages.lastOrNull()?.text==AUDIO_NOTE && lastWav==null) {
             error("O áudio temporário foi descartado. Faça outra gravação.")
         }
         val requestChat=current
-        val reply=withContext(Dispatchers.IO){api.reply(key,selected,requestChat,lastWav)}
+        val reply=generate { key, model -> api.reply(key,model,requestChat,lastWav) }
         val done=current.copy(head=current.head.copy(updated=System.currentTimeMillis()),messages=current.messages+Message("model",reply))
         withContext(Dispatchers.IO){archive.save(done)}
         chat=done;lastWav=null
         refresh()
     }
-    fun leaveChat(){if(!busy){home();launch { refresh() }}}
+    fun leaveChat(){if(!busy){
+        if(page=="settings" && chat!=null){page="chat";notice="";return}
+        home();launch { refresh() }
+    }}
     companion object {const val AUDIO_NOTE="Avalie esta gravação de pronúncia."}
 }

@@ -1,14 +1,14 @@
 # Dots pessoal para Android
 
-Baixe o APK assinado na [página de versões do Dots](https://github.com/MLT-Mateus/Dots/releases). O aplicativo requer Android 7 ou superior, um bloqueio de tela configurado e conexão com a internet para conversar com o Gemini.
+Baixe o APK assinado na [página de versões do Dots](https://github.com/MLT-Mateus/Dots/releases). O aplicativo requer Android 7 ou superior e conexão com a internet para transcrever ou conversar com o Gemini.
 
-1. Abra o APK no celular e conclua a instalação. Ao abrir o Dots, toque em **Desbloquear no aparelho** e confirme sua credencial do Android.
-2. Em **Ajustes**, cole sua chave do [Google AI Studio](https://aistudio.google.com/apikey), toque em **Verificar chave e listar modelos** e selecione um modelo. Para pronúncia, escolha um modelo Gemini com suporte a entrada de áudio.
-3. Volte à tela inicial. Abra **Conversa pessoal**, **Praticar inglês** ou **Pronúncia**. O Dots pede acesso ao microfone quando você usa gravação ou ditado.
+1. Instale a atualização sobre a versão anterior e abra o Dots. A tela inicial abre diretamente.
+2. Em **Ajustes**, cole sua chave do [Google AI Studio](https://aistudio.google.com/apikey). O Dots consulta o catálogo do Google, seleciona um modelo e mostra o nome. Quem já configurou o Gemini pode ir direto à conversa.
+3. Em **Conversação**, toque em **Gravar áudio** e permita o microfone. Toque em **Parar e transcrever** ou aguarde o limite de 45 segundos. O Dots envia a gravação ao Gemini para transcrição e acrescenta o texto ao rascunho. Revise e toque em **Enviar** para obter uma resposta. **Praticar inglês** também aceita gravações. Em **Pronúncia**, **Enviar** encaminha o áudio para avaliação.
 
-A chave é salva com o Android Keystore. O Google recebe o contexto recente da conversa e a gravação que você decidir enviar. Aplicam-se as cotas e tarifas do seu projeto. O ditado e a leitura em voz alta usam os serviços de voz instalados no aparelho.
+A chave é protegida pelo Android Keystore. A transcrição e a resposta são chamadas separadas à API do Google, sujeitas às cotas e tarifas do projeto. A leitura em voz alta usa o serviço de voz do aparelho.
 
-Cada conversa ocupa um arquivo GZIP na área privada do app. O histórico mostra o tamanho dos arquivos e permite excluir uma conversa ou todas de uma vez. A gravação para avaliação de pronúncia é temporária. Quem puder confirmar a credencial de bloqueio do aparelho poderá abrir o aplicativo.
+Cada conversa ocupa um arquivo GZIP na área privada do app. O histórico mostra o tamanho dos arquivos e permite excluir uma conversa ou todas de uma vez. As gravações são temporárias.
 
 ## Desenvolvimento
 

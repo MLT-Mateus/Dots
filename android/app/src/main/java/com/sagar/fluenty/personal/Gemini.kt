@@ -8,8 +8,11 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
 
+class ModelUnavailable : IOException("O modelo selecionado está indisponível para esta solicitação.")
+
 class Gemini(private val connect: (String) -> HttpURLConnection = { URL(it).openConnection() as HttpURLConnection },
-             private val packageName: String = "", private val cert: String = "") {
+             private val packageName: String = "", private val cert: String = "",
+             private val encodeAudio: (ByteArray) -> String = { android.util.Base64.encodeToString(it, android.util.Base64.NO_WRAP) }) {
     private val root = "https://generativelanguage.googleapis.com/v1beta"
     private val gson = Gson()
     private val modelId = Regex("[a-zA-Z0-9._-]+")
@@ -36,10 +39,13 @@ class Gemini(private val connect: (String) -> HttpURLConnection = { URL(it).open
             val code = connection.responseCode
             if (code !in 200..299) {
                 val reason = connection.errorStream?.bufferedReader()?.use { it.readText().take(12000) }.orEmpty()
+                if (body != null && (code == 404 || (code == 400 &&
+                    listOf("not supported", "does not support", "unsupported").any { reason.contains(it, true) }))) {
+                    throw ModelUnavailable()
+                }
                 val message = when {
                     reason.contains("API_KEY_INVALID") || code==401 -> "A chave foi recusada. Confira a chave no AI Studio. Se acabou de criá-la, aguarde um minuto."
                     code==403 -> "Acesso negado. Confira as restrições da chave e a permissão para a Generative Language API."
-                    code==404 || (code==400 && reason.contains("model",true)) -> "Modelo ou entrada incompatível. Atualize os modelos nos ajustes e escolha um compatível."
                     code==429 -> "Cota ou limite de frequência do Google atingido. Tente mais tarde."
                     code in 500..599 -> "O Gemini está indisponível no momento."
                     else -> "O Gemini recusou a solicitação (HTTP $code)."
@@ -59,13 +65,39 @@ class Gemini(private val connect: (String) -> HttpURLConnection = { URL(it).open
             for (item in data.getAsJsonArray("models").orEmpty()) {
                 val m = item.asJsonObject
                 val name = m.get("name")?.asString?.removePrefix("models/") ?: continue
-                if (modelId.matches(name) && (name.startsWith("gemini-") || name.startsWith("gemma-")) &&
-                    listOf("tts","image","embedding","robotics","native-audio","live","computer-use","deep-research").none { name.contains(it) } &&
+                if (modelId.matches(name) && name.startsWith("gemini-") &&
+                    listOf("tts","image","embedding","robotics","native-audio","live","computer-use","deep-research","audio-dialog","audio-generation").none { name.contains(it) } &&
                     m.getAsJsonArray("supportedGenerationMethods").orEmpty().any { it.asString == "generateContent" }) models.add(name)
             }
             page = data.get("nextPageToken")?.asString.orEmpty()
         } while (page.isNotBlank() && tokens.add(page))
-        return models.sortedWith(compareBy<String> { if (it.contains("flash") && !it.contains("preview")) 0 else 1 }.thenBy { it })
+        val version = Regex("^gemini-(\\d+)(?:\\.(\\d+))?")
+        return models.sortedWith(compareBy<String> { it.contains("preview") || it.contains("-exp") }
+            .thenBy { !it.contains("flash") }
+            .thenByDescending { version.find(it)?.groupValues?.get(1)?.toIntOrNull() ?: 0 }
+            .thenByDescending { version.find(it)?.groupValues?.get(2)?.toIntOrNull() ?: 0 }
+            .thenBy { it.contains("lite") }.thenBy { it })
+    }
+
+    private fun audioPart(wav: ByteArray) = mapOf("inlineData" to mapOf("mimeType" to "audio/wav", "data" to encodeAudio(wav)))
+
+    fun withAvailableModel(key: String, saved: String, operation: (String) -> String): Pair<String, String> {
+        if (saved.startsWith("gemini-")) {
+            try { return saved to operation(saved) } catch (_: ModelUnavailable) { /* Refresh after retirement. */ }
+        }
+        for (candidate in models(key).filter { it != saved }.take(3)) {
+            try { return candidate to operation(candidate) } catch (_: ModelUnavailable) { continue }
+        }
+        throw IOException("O Google não disponibilizou um modelo compatível para esta operação.")
+    }
+
+    fun transcribe(key: String, model: String, wav: ByteArray): String {
+        val instruction = "Transcreva fielmente a fala no idioma original, com pontuação. Retorne apenas a transcrição, sem responder ao falante. Se não houver fala inteligível, retorne [SEM_FALA]."
+        val parts = listOf(mapOf("text" to instruction), audioPart(wav))
+        val body = mapOf("contents" to listOf(mapOf("role" to "user", "parts" to parts)))
+        val text = generate(key, model, body)
+        if (text == "[SEM_FALA]") throw IOException("Não consegui identificar fala. Grave novamente.")
+        return text
     }
 
     fun reply(key: String, model: String, chat: Chat, wav: ByteArray? = null): String {
@@ -80,12 +112,17 @@ class Gemini(private val connect: (String) -> HttpURLConnection = { URL(it).open
         val contents = history.mapIndexed { i, message ->
             val parts = mutableListOf<Map<String,Any>>(mapOf("text" to message.text.take(8000)))
             if (i==history.lastIndex && wav != null) {
-                parts.add(mapOf("inlineData" to mapOf("mimeType" to "audio/wav","data" to android.util.Base64.encodeToString(wav,android.util.Base64.NO_WRAP))))
+                parts.add(audioPart(wav))
             }
             mapOf("role" to message.role, "parts" to parts)
         }
         val body = mapOf("systemInstruction" to mapOf("parts" to listOf(mapOf("text" to prompt))),
             "contents" to contents, "generationConfig" to mapOf("maxOutputTokens" to 2048))
+        return generate(key, model, body)
+    }
+
+    private fun generate(key: String, model: String, body: Any): String {
+        require(modelId.matches(model)) { "O modelo do Gemini é inválido." }
         val data = request("/models/$model:generateContent",key,body)
         val candidate = data.getAsJsonArray("candidates")?.firstOrNull()?.asJsonObject
         val text = candidate?.getAsJsonObject("content")?.getAsJsonArray("parts").orEmpty()

@@ -2,7 +2,6 @@ package com.sagar.fluenty.personal
 
 import android.Manifest
 import android.content.pm.PackageManager
-import android.speech.SpeechRecognizer
 import android.speech.tts.TextToSpeech
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -21,16 +20,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.sagar.fluenty.ui.managers.SpeechRecognitionListener
-import com.sagar.fluenty.ui.managers.SpeechRecognizerManagerImpl
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import kotlinx.coroutines.delay
 import java.util.Locale
 
-private val modes=mapOf("chat" to "Conversa pessoal","english" to "Praticar inglês","pronunciation" to "Pronúncia")
+private val modes=mapOf("chat" to "Conversação","english" to "Praticar inglês","pronunciation" to "Pronúncia")
 // Sizes are the actual compressed file lengths.
 private fun storage(bytes:Long)=if(bytes<1024) "$bytes B" else if(bytes<1048576) String.format(Locale.getDefault(),"%.1f KB",bytes/1024.0) else String.format(Locale.getDefault(),"%.1f MB",bytes/1048576.0)
 
-@Composable fun PersonalDots(vm:DotsModel){
+@Composable fun PersonalDots(vm:DotsModel, lifecycle: Lifecycle){
     var deletion by remember { mutableStateOf<List<Entry>>(emptyList()) }
     BackHandler(enabled=vm.page!="home"){if(!vm.busy)vm.leaveChat()}
     Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().padding(horizontal=18.dp)){
@@ -44,7 +43,7 @@ private fun storage(bytes:Long)=if(bytes<1024) "$bytes B" else if(bytes<1048576)
         if(vm.notice.isNotBlank())Text(vm.notice,Modifier.padding(vertical=8.dp),color=MaterialTheme.colorScheme.primary)
         when(vm.page){
             "settings"->Settings(vm)
-            "chat"->ChatPage(vm)
+            "chat"->ChatPage(vm, lifecycle)
             else->LazyColumn(verticalArrangement=Arrangement.spacedBy(10.dp)){
                 item{Text("Nova conversa",style=MaterialTheme.typography.titleLarge)}
                 items(modes.toList()){ (mode,label)->OutlinedButton({vm.new(mode)},Modifier.fillMaxWidth(),enabled=!vm.busy){Text(label)} }
@@ -65,52 +64,50 @@ private fun storage(bytes:Long)=if(bytes<1024) "$bytes B" else if(bytes<1048576)
 }
 
 @Composable private fun Settings(vm:DotsModel){
-    var key by remember { mutableStateOf("") }
-    LaunchedEffect(vm.models){if(vm.models.isNotEmpty())key=""}
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)){
         Text("Google Gemini",style=MaterialTheme.typography.titleLarge)
         Text("A chave fica neste aparelho. O texto recente e o áudio que você enviar são processados pelo Google. Aplicam-se as cotas e tarifas do projeto no AI Studio.")
-        OutlinedTextField(key,{key=it},Modifier.fillMaxWidth(),label={Text(if(vm.hasKey)"Substituir chave salva" else "Chave do AI Studio")},singleLine=true,visualTransformation=PasswordVisualTransformation())
-        Button({vm.discover(key)},enabled=!vm.busy&&(vm.hasKey||key.isNotBlank())){Text("Verificar chave e listar modelos")}
+        OutlinedTextField(vm.keyInput,vm::updateKey,Modifier.fillMaxWidth(),label={Text(if(vm.hasKey)"Substituir chave salva" else "Cole a chave do AI Studio")},singleLine=true,visualTransformation=PasswordVisualTransformation())
+        if(vm.configuring) Text("Verificando a chave e selecionando o modelo…")
+        if(vm.keyError.isNotEmpty()){
+            Text(vm.keyError,color=MaterialTheme.colorScheme.error)
+            TextButton({vm.updateKey(vm.keyInput)}){Text("Tentar novamente")}
+        }
         if(vm.selected.isNotBlank())Text("Modelo em uso · "+vm.selected)
-        vm.models.forEach{name->OutlinedButton({vm.select(name)},Modifier.fillMaxWidth(),enabled=!vm.busy){Text(if(name==vm.selected)"✓  $name" else name)}}
-        if(vm.hasKey)TextButton({key="";vm.forget()},enabled=!vm.busy){Text("Remover chave deste aparelho")}
+        if(vm.hasKey)TextButton(vm::forget){Text("Remover chave deste aparelho")}
     }
 }
 
-@Composable private fun ChatPage(vm:DotsModel){
+@Composable private fun ChatPage(vm:DotsModel, lifecycle: Lifecycle){
     val chat=vm.chat ?: return
     val ctx=LocalContext.current
-    var input by remember(chat.head.id){mutableStateOf("")}
-    var listening by remember{mutableStateOf(false)}
     var recording by remember{mutableStateOf(false)}
     var audio by remember{mutableStateOf<ByteArray?>(null)}
     val capture=remember{WavCapture()}
-    var speech by remember { mutableStateOf<SpeechRecognizerManagerImpl?>(null) }
     var tts by remember{mutableStateOf<TextToSpeech?>(null)}
     var voiceReady by remember{mutableStateOf(false)}
-    DisposableEffect(Unit){
+    DisposableEffect(lifecycle){
         val engine=TextToSpeech(ctx.applicationContext){status->voiceReady=status==TextToSpeech.SUCCESS};tts=engine
-        onDispose{speech?.destroyRecognizer();capture.close();engine.stop();engine.shutdown()}
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP && recording) {
+                recording=false
+                runCatching { capture.finish() }
+                vm.message("Gravação interrompida ao sair do aplicativo.")
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose{lifecycle.removeObserver(observer);capture.close();engine.stop();engine.shutdown()}
     }
     fun finishRecording(){
         recording=false
-        runCatching{capture.finish()}.onSuccess {audio=it}.onFailure {vm.message("Falha ao concluir a gravação.")}
+        runCatching{capture.finish()}.onSuccess {
+            if(chat.head.mode=="pronunciation") audio=it else vm.transcribe(it)
+        }.onFailure {vm.message("Falha ao concluir a gravação. Tente falar por mais tempo.")}
     }
     LaunchedEffect(recording){if(recording){delay(45000);if(recording)finishRecording()}}
     fun startMic(){
-        if(chat.head.mode=="pronunciation"){
-            runCatching {capture.start();recording=true}.onFailure{vm.message("Não foi possível abrir o microfone.")}
-        }else{
-            if(!SpeechRecognizer.isRecognitionAvailable(ctx)){vm.message("Reconhecimento de fala indisponível. Você pode digitar.");return}
-            val manager=speech ?: SpeechRecognizerManagerImpl(ctx.applicationContext,if(chat.head.mode=="english")"en-US" else "pt-BR").also{speech=it}
-            manager.initListener(object:SpeechRecognitionListener{
-                override fun onPartialRecognition(currentResult:String){input=currentResult}
-                override fun onCompleteRecognition(result:String){listening=false;input=result}
-                override fun onErrorRecognition(){listening=false;vm.message("Não foi possível reconhecer a fala. Tente novamente.")}
-            })
-            manager.startListening();listening=true
-        }
+        vm.message("")
+        runCatching {capture.start();recording=true}.onFailure{vm.message("Não foi possível abrir o microfone.")}
     }
     val permission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){ok->if(ok)startMic() else vm.message("Permita o microfone no Android para usar voz.")}
     val list=rememberLazyListState()
@@ -124,20 +121,44 @@ private fun storage(bytes:Long)=if(bytes<1024) "$bytes B" else if(bytes<1048576)
             }}
         }
         if(chat.messages.lastOrNull()?.role=="user"&&!vm.busy)TextButton({vm.send("",retry=true)}){Text("Tentar resposta novamente")}
-        if(vm.selected.isBlank()||!vm.hasKey){Button(onClick=vm::settings){Text("Configurar Gemini")}}
-        else{
-            if(audio==null)OutlinedTextField(input,{input=it.take(8000)},Modifier.fillMaxWidth(),label={Text("Mensagem")},maxLines=4,enabled=!recording&&!vm.busy)
-            else Text("Áudio pronto para envio · ${storage(audio!!.size.toLong())}")
-            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
-                TextButton({when{
-                    recording->finishRecording()
-                    audio!=null->audio=null
-                    listening->{speech?.stopListening();listening=false}
-                    ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED->startMic()
-                    else->permission.launch(Manifest.permission.RECORD_AUDIO)
-                }},enabled=!vm.busy){Text(when{recording->"Concluir gravação";audio!=null->"Descartar áudio";listening->"Cancelar ditado";chat.head.mode=="pronunciation"->"Gravar áudio";else->"Ditar"})}
-                Button({val sample=audio;vm.send(if(sample==null)input else DotsModel.AUDIO_NOTE,sample);input="";audio=null},enabled=!vm.busy&&!recording&&!listening&&(input.isNotBlank()||audio!=null)){Text("Enviar")}
+        if(!vm.hasKey){Button(onClick=vm::settings){Text("Configurar Gemini")}}
+        if(chat.head.mode!="pronunciation" && !recording && !vm.transcribing && vm.pendingRecording==null && chat.messages.isEmpty())
+            Text("Grave até 45 segundos. O Gemini transcreve a fala e você revisa o texto antes de enviar.",style=MaterialTheme.typography.bodySmall)
+        if(recording) Text("Gravando…")
+        if(vm.transcribing) Text("Transcrevendo áudio…")
+        if(vm.pendingRecording!=null && !vm.busy){
+            Row {
+                TextButton({vm.pendingRecording?.let(vm::transcribe)}){Text("Tentar transcrição novamente")}
+                TextButton(vm::discardRecording){Text("Descartar")}
             }
+        }
+        if (audio == null) {
+            OutlinedTextField(vm.draft, vm::editDraft, Modifier.fillMaxWidth(), label = { Text("Mensagem") },
+                maxLines = 4, enabled = !recording && !vm.busy)
+        } else {
+            Text("Áudio pronto para envio · ${storage(audio!!.size.toLong())}")
+        }
+        val ready = vm.hasKey && !vm.configuring && !vm.busy && vm.pendingRecording == null
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            val micLabel = when {
+                recording && chat.head.mode != "pronunciation" -> "Parar e transcrever"
+                recording -> "Concluir gravação"
+                audio != null -> "Descartar áudio"
+                else -> "Gravar áudio"
+            }
+            OutlinedButton(onClick = {
+                when {
+                    recording -> finishRecording()
+                    audio != null -> audio = null
+                    ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED -> startMic()
+                    else -> permission.launch(Manifest.permission.RECORD_AUDIO)
+                }
+            }, enabled = ready || recording) { Text(micLabel) }
+            Button(onClick = {
+                val sample = audio
+                vm.send(if (sample == null) vm.draft else DotsModel.AUDIO_NOTE, sample)
+                audio = null
+            }, enabled = ready && !recording && (vm.draft.isNotBlank() || audio != null)) { Text("Enviar") }
         }
     }
 }

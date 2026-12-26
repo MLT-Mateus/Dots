@@ -70,4 +70,20 @@ class PersonalTest {
             catch(e:java.io.IOException){assertFalse(e.message.orEmpty().contains("sensitive-example-value"));assertFalse(e.message.orEmpty().contains("opaque-token"))}
         }
     }
+    @Test fun retiredModelIsReplacedByStableRecentFlashWithoutManualSelection() {
+        val names = listOf("gemini-9-pro-preview","gemini-2.5-flash","gemini-3-flash","gemini-3-tts")
+        val catalogue = names.joinToString(",") {
+            """{"name":"models/$it","supportedGenerationMethods":["generateContent"]}"""
+        }
+        val api = Gemini({ url -> Exchange(url, 200, """{"models":[$catalogue]}""") })
+        val attempts = mutableListOf<String>()
+        val (selected, result) = api.withAvailableModel("example", "gemini-retired") { model ->
+            attempts += model
+            if (model == "gemini-retired") throw ModelUnavailable()
+            "ok"
+        }
+        assertEquals(listOf("gemini-retired","gemini-3-flash"), attempts)
+        assertEquals("gemini-3-flash", selected)
+        assertEquals("ok", result)
+    }
 }
