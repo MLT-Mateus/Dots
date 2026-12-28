@@ -2603,7 +2603,7 @@
   },
   "meta": {
     "app": "Dots Sprite Atlas",
-    "version": "1.0",
+    "version": "1.1",
     "image": "avatar_default_atlas.png",
     "format": "RGBA8888",
     "size": {
@@ -2633,7 +2633,8 @@
     ],
     "character": {
       "id": "dots-default",
-      "base": "avatar_default.png",
+      "matrix": "avatar_matrix_source.png",
+      "master": "avatar_default.png",
       "eyeStates": [
         "open",
         "closed"
@@ -2644,7 +2645,7 @@
         "open",
         "wide"
       ],
-      "notes": "Pre-rendered frames. Select by tag and duration. Do not redraw at runtime."
+      "notes": "All frames derive from the closed-mouth master. Pre-rendered and selected by duration."
     }
   }
 }
