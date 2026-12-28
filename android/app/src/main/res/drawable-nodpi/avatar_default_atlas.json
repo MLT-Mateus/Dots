@@ -1,0 +1,2650 @@
+{
+  "frames": {
+    "idle_00": {
+      "frame": {
+        "x": 0,
+        "y": 0.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "closed",
+        "eyes": "closed",
+        "talking": false
+      }
+    },
+    "idle_01": {
+      "frame": {
+        "x": 256,
+        "y": 0.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_02": {
+      "frame": {
+        "x": 512,
+        "y": 0.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_03": {
+      "frame": {
+        "x": 768,
+        "y": 0.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_04": {
+      "frame": {
+        "x": 1024,
+        "y": 0.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_05": {
+      "frame": {
+        "x": 1280,
+        "y": 0.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_06": {
+      "frame": {
+        "x": 1536,
+        "y": 0.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_07": {
+      "frame": {
+        "x": 1792,
+        "y": 0.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_08": {
+      "frame": {
+        "x": 2048,
+        "y": 0.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_09": {
+      "frame": {
+        "x": 2304,
+        "y": 0.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_10": {
+      "frame": {
+        "x": 0,
+        "y": 256.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "closed",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_11": {
+      "frame": {
+        "x": 256,
+        "y": 256.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_12": {
+      "frame": {
+        "x": 512,
+        "y": 256.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_13": {
+      "frame": {
+        "x": 768,
+        "y": 256.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_14": {
+      "frame": {
+        "x": 1024,
+        "y": 256.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_15": {
+      "frame": {
+        "x": 1280,
+        "y": 256.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_16": {
+      "frame": {
+        "x": 1536,
+        "y": 256.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_17": {
+      "frame": {
+        "x": 1792,
+        "y": 256.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "closed",
+        "talking": false
+      }
+    },
+    "idle_18": {
+      "frame": {
+        "x": 2048,
+        "y": 256.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_19": {
+      "frame": {
+        "x": 2304,
+        "y": 256.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_20": {
+      "frame": {
+        "x": 0,
+        "y": 512.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "closed",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_21": {
+      "frame": {
+        "x": 256,
+        "y": 512.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_22": {
+      "frame": {
+        "x": 512,
+        "y": 512.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_23": {
+      "frame": {
+        "x": 768,
+        "y": 512.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_24": {
+      "frame": {
+        "x": 1024,
+        "y": 512.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_25": {
+      "frame": {
+        "x": 1280,
+        "y": 512.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_26": {
+      "frame": {
+        "x": 1536,
+        "y": 512.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_27": {
+      "frame": {
+        "x": 1792,
+        "y": 512.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_28": {
+      "frame": {
+        "x": 2048,
+        "y": 512.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_29": {
+      "frame": {
+        "x": 2304,
+        "y": 512.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_30": {
+      "frame": {
+        "x": 0,
+        "y": 768.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "closed",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_31": {
+      "frame": {
+        "x": 256,
+        "y": 768.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_32": {
+      "frame": {
+        "x": 512,
+        "y": 768.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_33": {
+      "frame": {
+        "x": 768,
+        "y": 768.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_34": {
+      "frame": {
+        "x": 1024,
+        "y": 768.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "closed",
+        "talking": false
+      }
+    },
+    "idle_35": {
+      "frame": {
+        "x": 1280,
+        "y": 768.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_36": {
+      "frame": {
+        "x": 1536,
+        "y": 768.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_37": {
+      "frame": {
+        "x": 1792,
+        "y": 768.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_38": {
+      "frame": {
+        "x": 2048,
+        "y": 768.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "idle_39": {
+      "frame": {
+        "x": 2304,
+        "y": 768.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 120,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": false
+      }
+    },
+    "talk_00": {
+      "frame": {
+        "x": 0,
+        "y": 1024.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 90,
+      "metadata": {
+        "mouth": "closed",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_01": {
+      "frame": {
+        "x": 256,
+        "y": 1024.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_02": {
+      "frame": {
+        "x": 512,
+        "y": 1024.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "open",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_03": {
+      "frame": {
+        "x": 768,
+        "y": 1024.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "wide",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_04": {
+      "frame": {
+        "x": 1024,
+        "y": 1024.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "open",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_05": {
+      "frame": {
+        "x": 1280,
+        "y": 1024.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_06": {
+      "frame": {
+        "x": 1536,
+        "y": 1024.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 90,
+      "metadata": {
+        "mouth": "closed",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_07": {
+      "frame": {
+        "x": 1792,
+        "y": 1024.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_08": {
+      "frame": {
+        "x": 2048,
+        "y": 1024.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "open",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_09": {
+      "frame": {
+        "x": 2304,
+        "y": 1024.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_10": {
+      "frame": {
+        "x": 0,
+        "y": 1280.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 90,
+      "metadata": {
+        "mouth": "closed",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_11": {
+      "frame": {
+        "x": 256,
+        "y": 1280.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "closed",
+        "talking": true
+      }
+    },
+    "talk_12": {
+      "frame": {
+        "x": 512,
+        "y": 1280.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "open",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_13": {
+      "frame": {
+        "x": 768,
+        "y": 1280.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "wide",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_14": {
+      "frame": {
+        "x": 1024,
+        "y": 1280.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "open",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_15": {
+      "frame": {
+        "x": 1280,
+        "y": 1280.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_16": {
+      "frame": {
+        "x": 1536,
+        "y": 1280.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 90,
+      "metadata": {
+        "mouth": "closed",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_17": {
+      "frame": {
+        "x": 1792,
+        "y": 1280.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_18": {
+      "frame": {
+        "x": 2048,
+        "y": 1280.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "open",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_19": {
+      "frame": {
+        "x": 2304,
+        "y": 1280.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_20": {
+      "frame": {
+        "x": 0,
+        "y": 1536.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 90,
+      "metadata": {
+        "mouth": "closed",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_21": {
+      "frame": {
+        "x": 256,
+        "y": 1536.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_22": {
+      "frame": {
+        "x": 512,
+        "y": 1536.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "open",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_23": {
+      "frame": {
+        "x": 768,
+        "y": 1536.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "wide",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_24": {
+      "frame": {
+        "x": 1024,
+        "y": 1536.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "open",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_25": {
+      "frame": {
+        "x": 1280,
+        "y": 1536.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_26": {
+      "frame": {
+        "x": 1536,
+        "y": 1536.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 90,
+      "metadata": {
+        "mouth": "closed",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_27": {
+      "frame": {
+        "x": 1792,
+        "y": 1536.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_28": {
+      "frame": {
+        "x": 2048,
+        "y": 1536.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "open",
+        "eyes": "closed",
+        "talking": true
+      }
+    },
+    "talk_29": {
+      "frame": {
+        "x": 2304,
+        "y": 1536.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_30": {
+      "frame": {
+        "x": 0,
+        "y": 1792.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 90,
+      "metadata": {
+        "mouth": "closed",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_31": {
+      "frame": {
+        "x": 256,
+        "y": 1792.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_32": {
+      "frame": {
+        "x": 512,
+        "y": 1792.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "open",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_33": {
+      "frame": {
+        "x": 768,
+        "y": 1792.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "wide",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_34": {
+      "frame": {
+        "x": 1024,
+        "y": 1792.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "open",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_35": {
+      "frame": {
+        "x": 1280,
+        "y": 1792.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_36": {
+      "frame": {
+        "x": 1536,
+        "y": 1792.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 90,
+      "metadata": {
+        "mouth": "closed",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_37": {
+      "frame": {
+        "x": 1792,
+        "y": 1792.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_38": {
+      "frame": {
+        "x": 2048,
+        "y": 1792.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "open",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_39": {
+      "frame": {
+        "x": 2304,
+        "y": 1792.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_blink_00": {
+      "frame": {
+        "x": 0,
+        "y": 2048.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 90,
+      "metadata": {
+        "mouth": "closed",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_blink_01": {
+      "frame": {
+        "x": 256,
+        "y": 2048.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_blink_02": {
+      "frame": {
+        "x": 512,
+        "y": 2048.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "open",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_blink_03": {
+      "frame": {
+        "x": 768,
+        "y": 2048.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "wide",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_blink_04": {
+      "frame": {
+        "x": 1024,
+        "y": 2048.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "open",
+        "eyes": "closed",
+        "talking": true
+      }
+    },
+    "talk_blink_05": {
+      "frame": {
+        "x": 1280,
+        "y": 2048.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "closed",
+        "talking": true
+      }
+    },
+    "talk_blink_06": {
+      "frame": {
+        "x": 1536,
+        "y": 2048.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 90,
+      "metadata": {
+        "mouth": "closed",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_blink_07": {
+      "frame": {
+        "x": 1792,
+        "y": 2048.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_blink_08": {
+      "frame": {
+        "x": 2048,
+        "y": 2048.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "open",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_blink_09": {
+      "frame": {
+        "x": 2304,
+        "y": 2048.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_blink_10": {
+      "frame": {
+        "x": 0,
+        "y": 2304.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 90,
+      "metadata": {
+        "mouth": "closed",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_blink_11": {
+      "frame": {
+        "x": 256,
+        "y": 2304.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "closed",
+        "talking": true
+      }
+    },
+    "talk_blink_12": {
+      "frame": {
+        "x": 512,
+        "y": 2304.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "open",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_blink_13": {
+      "frame": {
+        "x": 768,
+        "y": 2304.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "wide",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_blink_14": {
+      "frame": {
+        "x": 1024,
+        "y": 2304.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "open",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_blink_15": {
+      "frame": {
+        "x": 1280,
+        "y": 2304.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_blink_16": {
+      "frame": {
+        "x": 1536,
+        "y": 2304.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 90,
+      "metadata": {
+        "mouth": "closed",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_blink_17": {
+      "frame": {
+        "x": 1792,
+        "y": 2304.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    },
+    "talk_blink_18": {
+      "frame": {
+        "x": 2048,
+        "y": 2304.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "open",
+        "eyes": "closed",
+        "talking": true
+      }
+    },
+    "talk_blink_19": {
+      "frame": {
+        "x": 2304,
+        "y": 2304.0,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 70,
+      "metadata": {
+        "mouth": "small",
+        "eyes": "open",
+        "talking": true
+      }
+    }
+  },
+  "meta": {
+    "app": "Dots Sprite Atlas",
+    "version": "1.0",
+    "image": "avatar_default_atlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 2560,
+      "h": 2560
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "idle",
+        "from": 0,
+        "to": 39,
+        "direction": "forward"
+      },
+      {
+        "name": "talk",
+        "from": 40,
+        "to": 79,
+        "direction": "forward"
+      },
+      {
+        "name": "talk_blink",
+        "from": 80,
+        "to": 99,
+        "direction": "forward"
+      }
+    ],
+    "character": {
+      "id": "dots-default",
+      "base": "avatar_default.png",
+      "eyeStates": [
+        "open",
+        "closed"
+      ],
+      "mouthStates": [
+        "closed",
+        "small",
+        "open",
+        "wide"
+      ],
+      "notes": "Pre-rendered frames. Select by tag and duration. Do not redraw at runtime."
+    }
+  }
+}
