@@ -19,7 +19,7 @@ internal class PhoneCallAudio(context: Context, lostFocus: () -> Unit) : CallAud
     private lateinit var speaker: AudioTrack
     private var echo: AcousticEchoCanceler? = null
     private data class Chunk(val generation: Int, val pcm: ByteArray)
-    private val queue = Channel<Chunk>(128)
+    private val queue = Channel<Chunk>(512)
     private var generation = 0
     private val echoGuard = EchoGuard()
 
@@ -65,7 +65,10 @@ internal class PhoneCallAudio(context: Context, lostFocus: () -> Unit) : CallAud
     }
 
     @Synchronized override fun enqueue(pcm: ByteArray) {
-        if (!queue.trySend(Chunk(generation, pcm)).isSuccess) throw IOException("A reprodução atrasou. Reinicie a chamada.")
+        if (!queue.trySend(Chunk(generation, pcm)).isSuccess) {
+            queue.tryReceive()
+            queue.trySend(Chunk(generation, pcm))
+        }
     }
 
     override suspend fun play() {

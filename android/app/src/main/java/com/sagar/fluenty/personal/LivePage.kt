@@ -55,6 +55,9 @@ import androidx.lifecycle.LifecycleEventObserver
         }
         when {
             vm.inCall -> Button(vm::stopCall, Modifier.fillMaxWidth()) { Text("Encerrar conversa") }
+            vm.canResumeCall -> Button(vm::startCall, Modifier.fillMaxWidth(), enabled = !vm.busy) {
+                Text("Retomar esta conversa")
+            }
             !vm.hasKey -> Button(vm::settings, Modifier.fillMaxWidth()) { Text("Configurar Gemini") }
             else -> Button({
                 if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) vm.startCall()

@@ -54,7 +54,10 @@ internal class LiveSession(
                 if (!webSocket.send(json.toJson(setup))) incoming.close(IOException("O Gemini não aceitou a conexão."))
             }
             override fun onMessage(webSocket: WebSocket, text: String) {
-                if (!incoming.trySend(text).isSuccess) incoming.close(IOException("A conexão não acompanhou o áudio. Inicie outra chamada."))
+                if (!incoming.trySend(text).isSuccess) {
+                    incoming.tryReceive()
+                    incoming.trySend(text)
+                }
             }
             override fun onMessage(webSocket: WebSocket, bytes: ByteString) = onMessage(webSocket, bytes.utf8())
             override fun onClosing(webSocket: WebSocket, code: Int, reason: String) {
@@ -90,8 +93,7 @@ internal class LiveSession(
                         val input = mapOf("realtimeInput" to mapOf("audio" to mapOf(
                             "mimeType" to "audio/pcm;rate=16000", "data" to pcm.toByteString().base64()
                         )))
-                        if (socket.queueSize() > 256_000 || !socket.send(json.toJson(input)))
-                            throw IOException("A conexão ficou lenta demais para a conversa.")
+                        if (socket.queueSize() <= 512_000) socket.send(json.toJson(input))
                     }
                 }
                 status("Ouvindo")

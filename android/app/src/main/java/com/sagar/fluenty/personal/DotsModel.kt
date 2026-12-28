@@ -43,6 +43,7 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
     var callStatus by mutableStateOf(""); private set
     var heard by mutableStateOf(""); private set
     var spoken by mutableStateOf(""); private set
+    var canResumeCall by mutableStateOf(false); private set
     val languages = listOf("Português (Brasil)" to "pt-BR", "English" to "en-US", "Español" to "es-ES")
     var language by mutableStateOf(prefs.get("LANGUAGE").orEmpty().ifBlank { "pt-BR" }); private set
     fun chooseLanguage(value: String) { language = value; prefs.save("LANGUAGE", value) }
@@ -121,7 +122,7 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
     fun editDraft(text: String) { draft = text.take(8000) }
     fun startCall() {
         if (inCall || busy || configuring || !hasKey || chat?.head?.mode != "live") return
-        if (chat?.messages?.isNotEmpty() == true) chat = archive.create("live")
+        canResumeCall = false
         heard = ""
         spoken = ""
         notice = ""
@@ -148,7 +149,7 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
                     }
                 }
             } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { notice = when (e) {
+            catch (e: Exception) { canResumeCall = true; notice = when (e) {
                 is java.net.UnknownHostException -> "Confira a conexão com a internet."
                 else -> e.localizedMessage ?: "A chamada foi interrompida."
             } }
