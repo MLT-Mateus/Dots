@@ -48,7 +48,7 @@ class LiveSessionTest {
             val finished = CompletableDeferred<Unit>()
             var turns = 0
             val call = launch {
-                LiveSession(openAudio = { audio }).run(Request.Builder().url(server.url("/live")).build(), "gemini-live-test",
+                LiveSession(openAudio = { audio }).run(Request.Builder().url(server.url("/live")).build(), "gemini-live-test", "pt-BR",
                     {}, { user, ai -> replies.add("$user/$ai") }, { if (++turns == 2) finished.complete(Unit) })
             }
             try {

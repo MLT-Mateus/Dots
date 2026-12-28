@@ -29,6 +29,20 @@ private val modes=mapOf("live" to "Voz ao vivo","chat" to "Conversação","engli
 // Sizes are the actual compressed file lengths.
 private fun storage(bytes:Long)=if(bytes<1024) "$bytes B" else if(bytes<1048576) String.format(Locale.getDefault(),"%.1f KB",bytes/1024.0) else String.format(Locale.getDefault(),"%.1f MB",bytes/1048576.0)
 
+@Composable private fun LanguagePicker(vm: DotsModel) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        TextButton(onClick = { expanded = true }) {
+            Text(vm.languages.firstOrNull { it.second == vm.language }?.first ?: "Idioma")
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            vm.languages.forEach { (label, code) ->
+                DropdownMenuItem(text = { Text(label) }, onClick = { vm.chooseLanguage(code); expanded = false })
+            }
+        }
+    }
+}
+
 @Composable fun PersonalDots(vm:DotsModel, lifecycle: Lifecycle){
     var deletion by remember { mutableStateOf<List<Entry>>(emptyList()) }
     BackHandler(enabled=vm.page!="home"){if(!vm.busy)vm.leaveChat()}
@@ -133,13 +147,15 @@ private fun storage(bytes:Long)=if(bytes<1024) "$bytes B" else if(bytes<1048576)
             }
         }
         if (audio == null) {
-            OutlinedTextField(vm.draft, vm::editDraft, Modifier.fillMaxWidth(), label = { Text("Mensagem") },
-                maxLines = 4, enabled = !recording && !vm.busy)
+            OutlinedTextField(vm.draft, vm::editDraft, Modifier.fillMaxWidth(), label = { Text("Escreva uma mensagem") },
+                minLines = 2, maxLines = 6, enabled = !recording && !vm.busy)
         } else {
             Text("Áudio pronto para envio · ${storage(audio!!.size.toLong())}")
         }
         val ready = vm.hasKey && !vm.configuring && !vm.busy && vm.pendingRecording == null
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            LanguagePicker(vm)
+            Spacer(Modifier.weight(1f))
             val micLabel = when {
                 recording && chat.head.mode != "pronunciation" -> "Parar e transcrever"
                 recording -> "Concluir gravação"
@@ -153,7 +169,7 @@ private fun storage(bytes:Long)=if(bytes<1024) "$bytes B" else if(bytes<1048576)
                     ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED -> startMic()
                     else -> permission.launch(Manifest.permission.RECORD_AUDIO)
                 }
-            }, enabled = ready || recording) { Text(micLabel) }
+            }, enabled = ready || recording) { Text(if (recording) "Parar" else "🎙") }
             Button(onClick = {
                 val sample = audio
                 vm.send(if (sample == null) vm.draft else DotsModel.AUDIO_NOTE, sample)

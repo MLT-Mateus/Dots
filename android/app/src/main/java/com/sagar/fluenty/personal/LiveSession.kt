@@ -34,7 +34,7 @@ internal class LiveSession(
     }
 
     suspend fun run(
-        request: Request, model: String, status: (String) -> Unit,
+        request: Request, model: String, language: String, status: (String) -> Unit,
         transcript: (String, String) -> Unit, finishTurn: suspend () -> Unit
     ) {
         val incoming = Channel<String>(256)
@@ -43,7 +43,7 @@ internal class LiveSession(
             "model" to "models/$model",
             "generationConfig" to mapOf("responseModalities" to listOf("AUDIO")),
             "systemInstruction" to mapOf("parts" to listOf(mapOf("text" to
-                "Wait for the user to speak. Reply in the language of their first intelligible utterance and keep using it unless they request a switch. Speak naturally and concisely. Yield immediately when interrupted."))),
+                "Speak exclusively in $language. Never switch languages automatically. Keep responses concise and conversational. Yield immediately when interrupted."))),
             "realtimeInputConfig" to mapOf("activityHandling" to "START_OF_ACTIVITY_INTERRUPTS",
                 "automaticActivityDetection" to mapOf("disabled" to false, "prefixPaddingMs" to 120, "silenceDurationMs" to 480)),
             "inputAudioTranscription" to emptyMap<String, Any>(),

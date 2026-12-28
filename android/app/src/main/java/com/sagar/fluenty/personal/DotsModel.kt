@@ -43,6 +43,9 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
     var callStatus by mutableStateOf(""); private set
     var heard by mutableStateOf(""); private set
     var spoken by mutableStateOf(""); private set
+    val languages = listOf("Português (Brasil)" to "pt-BR", "English" to "en-US", "Español" to "es-ES")
+    var language by mutableStateOf(prefs.get("LANGUAGE").orEmpty().ifBlank { "pt-BR" }); private set
+    fun chooseLanguage(value: String) { language = value; prefs.save("LANGUAGE", value) }
     init {
         launch { refresh() }
         if (hasKey && selected.isBlank()) updateKey("")
@@ -135,7 +138,7 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
                 val request = api.liveRequest(key)
                 for (model in models.take(3)) {
                     try {
-                        session.run(request, model, { callStatus = it }, { user, ai ->
+                session.run(request, model, language, { callStatus = it }, { user, ai ->
                             heard += user
                             spoken += ai
                         }, ::saveCallTurn)
@@ -202,7 +205,7 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
             error("O áudio temporário foi descartado. Faça outra gravação.")
         }
         val requestChat=current
-        val reply=generate { key, model -> api.reply(key,model,requestChat,lastWav) }
+        val reply=generate { key, model -> api.reply(key,model,requestChat,lastWav,language) }
         val done=current.copy(head=current.head.copy(updated=System.currentTimeMillis()),messages=current.messages+Message("model",reply))
         withContext(Dispatchers.IO){archive.save(done)}
         chat=done;lastWav=null

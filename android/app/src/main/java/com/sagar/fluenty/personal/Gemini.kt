@@ -114,14 +114,19 @@ class Gemini(private val connect: (String) -> HttpURLConnection = { URL(it).open
         return text
     }
 
-    fun reply(key: String, model: String, chat: Chat, wav: ByteArray? = null): String {
+    fun reply(key: String, model: String, chat: Chat, wav: ByteArray? = null, language: String = "pt-BR"): String {
         require(modelId.matches(model)) { "Escolha o modelo nos ajustes." }
         require(chat.messages.lastOrNull()?.role=="user")
+        val forced = when (language) {
+            "en-US" -> "Reply exclusively in English."
+            "es-ES" -> "Responde exclusivamente en español."
+            else -> "Responda exclusivamente em português brasileiro."
+        }
         val prompt = when(chat.head.mode) {
             "english" -> "You are a friendly English tutor. Converse in English. Gently correct mistakes and keep replies short."
             "pronunciation" -> "Ajude-me a praticar pronúncia em inglês. Proponha uma palavra com fonemas. Quando receber áudio, descreva o que ouviu e dê uma avaliação breve em português. Não avalie áudio ausente."
-            else -> "Você é Dots, meu assistente pessoal. Responda em português brasileiro, salvo se eu pedir outro idioma."
-        }
+            else -> "Você é Dots, meu assistente pessoal."
+        } + " $forced"
         val history = chat.messages.takeLast(24).dropWhile { it.role != "user" }
         val contents = history.mapIndexed { i, message ->
             val parts = mutableListOf<Map<String,Any>>(mapOf("text" to message.text.take(8000)))
