@@ -44,6 +44,7 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
     var heard by mutableStateOf(""); private set
     var spoken by mutableStateOf(""); private set
     var canResumeCall by mutableStateOf(false); private set
+    var avatarSpeaking by mutableStateOf(false); private set
     val languages = listOf("Português (Brasil)" to "pt-BR", "English" to "en-US", "Español" to "es-ES")
     var language by mutableStateOf(prefs.get("LANGUAGE").orEmpty().ifBlank { "pt-BR" }); private set
     fun chooseLanguage(value: String) { language = value; prefs.save("LANGUAGE", value) }
@@ -139,7 +140,7 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
                 val request = api.liveRequest(key)
                 for (model in models.take(3)) {
                     try {
-                session.run(request, model, language, { callStatus = it }, { user, ai ->
+                session.run(request, model, language, { callStatus = it; avatarSpeaking = it == "Dots está respondendo" }, { user, ai ->
                             heard += user
                             spoken += ai
                         }, ::saveCallTurn)
@@ -157,7 +158,7 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
                 withContext(NonCancellable) {
                     try { saveCallTurn(); refresh() }
                     catch (_: Exception) { notice = "Não foi possível salvar a transcrição no aparelho." }
-                    finally { inCall = false; callStatus = ""; callJob = null }
+                    finally { inCall = false; callStatus = ""; avatarSpeaking = false; callJob = null }
                 }
             }
         }

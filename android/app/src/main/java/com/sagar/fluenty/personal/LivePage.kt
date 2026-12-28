@@ -40,6 +40,7 @@ import androidx.lifecycle.LifecycleEventObserver
     val rows = messages.size + (if (vm.heard.isBlank()) 0 else 1) + (if (vm.spoken.isBlank()) 0 else 1)
     LaunchedEffect(rows) { if (rows > 0) list.scrollToItem(rows - 1) }
     Column(Modifier.fillMaxSize().padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        SpriteAvatar(vm.inCall && vm.avatarSpeaking)
         if (vm.inCall) {
             Text(vm.callStatus, style = MaterialTheme.typography.titleLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
             Text("Você pode falar a qualquer momento. O Dots interrompe a resposta quando detecta sua fala.")
