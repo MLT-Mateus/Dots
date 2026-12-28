@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 2,
+  "reviewed": false,
+  "image": "avatar_default_atlas",
+  "columns": 10,
+  "rows": 10,
+  "mouthAxis": "row",
+  "blinkMs": 25,
+  "blink": [2, 5, 8, 9, 8, 5, 2, 0]
+}

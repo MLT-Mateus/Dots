@@ -8,6 +8,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.sagar.fluenty.ui.managers.EncryptedSharedPreferencesManagerImpl
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import java.io.File
 import java.security.MessageDigest
 
@@ -45,11 +47,16 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
     var spoken by mutableStateOf(""); private set
     var canResumeCall by mutableStateOf(false); private set
     var avatarSpeaking by mutableStateOf(false); private set
+    var mouthLevel by mutableStateOf(0f); private set
+    private val mouthUpdates = MutableStateFlow(0f)
     val languages = listOf("Português (Brasil)" to "pt-BR", "English" to "en-US", "Español" to "es-ES")
     var language by mutableStateOf(prefs.get("LANGUAGE").orEmpty().ifBlank { "pt-BR" }); private set
     fun chooseLanguage(value: String) { language = value; prefs.save("LANGUAGE", value) }
     init {
         launch { refresh() }
+        viewModelScope.launch {
+            mouthUpdates.collectLatest { value -> mouthLevel = if (inCall) value else 0f }
+        }
         if (hasKey && selected.isBlank()) updateKey("")
     }
 
@@ -135,7 +142,9 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
                 val models = withContext(Dispatchers.IO) { api.models(key, live = true) }
                 require(models.isNotEmpty()) { "Sua chave não retornou um modelo compatível com Gemini Live." }
                 val session = LiveSession(openAudio = {
-                    PhoneCallAudio(getApplication()) { viewModelScope.launch { stopCall() } }
+                    PhoneCallAudio(getApplication(), { value ->
+                        mouthUpdates.value = value
+                    }) { viewModelScope.launch { stopCall() } }
                 })
                 val request = api.liveRequest(key)
                 for (model in models.take(3)) {
@@ -158,7 +167,7 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
                 withContext(NonCancellable) {
                     try { saveCallTurn(); refresh() }
                     catch (_: Exception) { notice = "Não foi possível salvar a transcrição no aparelho." }
-                    finally { inCall = false; callStatus = ""; avatarSpeaking = false; callJob = null }
+                    finally { inCall = false; callStatus = ""; avatarSpeaking = false; mouthUpdates.value = 0f; mouthLevel = 0f; callJob = null }
                 }
             }
         }
@@ -175,7 +184,7 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
         spoken = ""
     }
     fun stopCall() {
-        if (inCall) { callStatus = "Encerrando…"; callJob?.cancel() }
+        if (inCall) { mouthUpdates.value = 0f; mouthLevel = 0f; callStatus = "Encerrando…"; callJob?.cancel() }
     }
     fun discardRecording() { if (!busy) pendingRecording = null }
     fun transcribe(sample: ByteArray) = launch {

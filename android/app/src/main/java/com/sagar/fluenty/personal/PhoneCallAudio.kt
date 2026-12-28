@@ -9,7 +9,8 @@ import kotlinx.coroutines.channels.Channel
 import java.io.IOException
 
 @Suppress("DEPRECATION")
-internal class PhoneCallAudio(context: Context, lostFocus: () -> Unit) : CallAudio {
+internal class PhoneCallAudio(context: Context, private val mouth: (Float) -> Unit = {}, lostFocus: () -> Unit) : CallAudio {
+    private val face = PlaybackFace()
     private val manager = context.getSystemService(AudioManager::class.java)
     private val focus = AudioManager.OnAudioFocusChangeListener { change ->
         if (change < 0) lostFocus()
@@ -57,6 +58,9 @@ internal class PhoneCallAudio(context: Context, lostFocus: () -> Unit) : CallAud
     override suspend fun capture(send: (ByteArray) -> Unit) {
         val buffer = ByteArray(1280)
         while (currentCoroutineContext().isActive) {
+            synchronized(this) {
+                mouth(face.level(speaker.playbackHeadPosition.toLong() and 0xffffffffL))
+            }
             val count = mic.read(buffer, 0, buffer.size, AudioRecord.READ_NON_BLOCKING)
             if (count < 0) throw IOException("A captura do microfone foi interrompida.")
             if (count > 0) send(buffer.copyOf(count).also(echoGuard::suppressEcho))
@@ -79,7 +83,10 @@ internal class PhoneCallAudio(context: Context, lostFocus: () -> Unit) : CallAud
                 val count = synchronized(this) {
                     if (generation != chunk.generation) return@synchronized null
                     speaker.write(chunk.pcm, offset, chunk.pcm.size - offset, AudioTrack.WRITE_NON_BLOCKING).also {
-                        if (it > 0) echoGuard.played(chunk.pcm, offset, it)
+                        if (it > 0) {
+                            echoGuard.played(chunk.pcm, offset, it)
+                            face.append(chunk.pcm, offset, it)
+                        }
                     }
                 } ?: break
                 if (count < 0) throw IOException("Falha na saída de voz do aparelho.")
@@ -94,10 +101,13 @@ internal class PhoneCallAudio(context: Context, lostFocus: () -> Unit) : CallAud
         while (queue.tryReceive().isSuccess) { /* Discard the interrupted response. */ }
         speaker.pause()
         speaker.flush()
+        face.reset()
+        mouth(0f)
         speaker.play()
     }
 
     override fun close() {
+        mouth(0f)
         queue.cancel()
         if (::mic.isInitialized) { runCatching { mic.stop() }; mic.release() }
         echo?.release()
