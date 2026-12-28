@@ -26,10 +26,16 @@ import kotlinx.coroutines.delay
 import java.util.Locale
 
 private val modes=mapOf("live" to "Voz ao vivo","chat" to "Conversação","english" to "Praticar inglês","pronunciation" to "Pronúncia")
+private val modeHelp=mapOf(
+    "live" to "Fale naturalmente e ouça respostas sem tocar em enviar.",
+    "chat" to "Escreva ou grave uma mensagem para revisar antes de enviar.",
+    "english" to "Pratique inglês com correções e exemplos curtos.",
+    "pronunciation" to "Envie sua voz para receber uma avaliação da pronúncia."
+)
 // Sizes are the actual compressed file lengths.
 private fun storage(bytes:Long)=if(bytes<1024) "$bytes B" else if(bytes<1048576) String.format(Locale.getDefault(),"%.1f KB",bytes/1024.0) else String.format(Locale.getDefault(),"%.1f MB",bytes/1048576.0)
 
-@Composable private fun LanguagePicker(vm: DotsModel) {
+@Composable internal fun LanguagePicker(vm: DotsModel) {
     var expanded by remember { mutableStateOf(false) }
     Box {
         TextButton(onClick = { expanded = true }) {
@@ -58,10 +64,21 @@ private fun storage(bytes:Long)=if(bytes<1024) "$bytes B" else if(bytes<1048576)
         when(vm.page){
             "settings"->Settings(vm)
             "chat"->if (vm.chat?.head?.mode == "live") LivePage(vm, lifecycle) else ChatPage(vm, lifecycle)
-            else->LazyColumn(verticalArrangement=Arrangement.spacedBy(10.dp)){
-                item{Text("Nova conversa",style=MaterialTheme.typography.titleLarge)}
-                items(modes.toList()){ (mode,label)->OutlinedButton({vm.new(mode)},Modifier.fillMaxWidth(),enabled=!vm.busy){Text(label)} }
-                item{HorizontalDivider();Spacer(Modifier.height(14.dp));Text("Histórico",style=MaterialTheme.typography.titleLarge)
+            else->LazyColumn(verticalArrangement=Arrangement.spacedBy(12.dp)){
+                item {
+                    Text("Como você quer conversar?",style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Bold)
+                    Text("Escolha uma opção para começar. Você pode mudar de modo a qualquer momento.",style=MaterialTheme.typography.bodyMedium)
+                }
+                items(modes.toList()){ (mode,label)->
+                    Card(onClick={vm.new(mode)},enabled=!vm.busy,modifier=Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                            Text(label,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.SemiBold)
+                            Text(modeHelp[mode].orEmpty(),style=MaterialTheme.typography.bodyMedium)
+                            Text(if(mode=="live") "Falar agora  →" else "Abrir  →",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)
+                        }
+                    }
+                }
+                item{HorizontalDivider();Spacer(Modifier.height(8.dp));Text("Suas conversas",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold)
                     Text("${vm.entries.size} conversa(s) · ${storage(vm.entries.sumOf{it.bytes})} no aparelho",style=MaterialTheme.typography.bodySmall)}
                 if(vm.entries.isEmpty()) item{Text("Suas conversas salvas aparecerão aqui.")}
                 items(vm.entries,key={it.head.id}){e->Row(verticalAlignment=Alignment.CenterVertically){
@@ -79,15 +96,20 @@ private fun storage(bytes:Long)=if(bytes<1024) "$bytes B" else if(bytes<1048576)
 
 @Composable private fun Settings(vm:DotsModel){
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)){
-        Text("Google Gemini",style=MaterialTheme.typography.titleLarge)
-        Text("A chave fica neste aparelho. O texto recente e o áudio que você enviar são processados pelo Google. Aplicam-se as cotas e tarifas do projeto no AI Studio.")
-        OutlinedTextField(vm.keyInput,vm::updateKey,Modifier.fillMaxWidth(),label={Text(if(vm.hasKey)"Substituir chave salva" else "Cole a chave do AI Studio")},singleLine=true,visualTransformation=PasswordVisualTransformation())
+        Text("Conectar o Gemini",style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Bold)
+        Text("Cole sua chave do Google AI Studio uma vez. O Dots verifica a chave e escolhe automaticamente um modelo compatível.",style=MaterialTheme.typography.bodyMedium)
+        OutlinedTextField(vm.keyInput,vm::updateKey,Modifier.fillMaxWidth(),label={Text(if(vm.hasKey)"Substituir chave salva" else "Chave do Google AI Studio")},singleLine=true,visualTransformation=PasswordVisualTransformation())
         if(vm.configuring) Text("Verificando a chave e selecionando o modelo…")
         if(vm.keyError.isNotEmpty()){
             Text(vm.keyError,color=MaterialTheme.colorScheme.error)
             TextButton({vm.updateKey(vm.keyInput)}){Text("Tentar novamente")}
         }
-        if(vm.selected.isNotBlank())Text("Modelo em uso · "+vm.selected)
+        if(vm.selected.isNotBlank()) {
+            AssistChip(onClick={},label={Text("Conectado · " + vm.selected)})
+        }
+        Text("Idioma das respostas",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold)
+        LanguagePicker(vm)
+        Text("A chave fica protegida neste aparelho. O texto e o áudio enviados são processados pelo Google.",style=MaterialTheme.typography.bodySmall)
         if(vm.hasKey)TextButton(vm::forget){Text("Remover chave deste aparelho")}
     }
 }
