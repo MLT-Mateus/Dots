@@ -8,7 +8,7 @@ import java.util.UUID
 import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
 
-data class Message(val role: String, val text: String)
+data class Message(val role: String, val text: String, val language: String? = null)
 data class Header(val id: String, val mode: String, val title: String, val updated: Long)
 data class Chat(val head: Header, val messages: List<Message>)
 data class Entry(val head: Header, val bytes: Long, val damaged: Boolean = false)

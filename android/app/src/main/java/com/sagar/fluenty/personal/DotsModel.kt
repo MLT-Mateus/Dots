@@ -71,7 +71,7 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
     }
     private suspend fun refresh(){entries=withContext(Dispatchers.IO){archive.list()}}
     fun message(text:String){notice=text}
-    fun home(){if(!busy){page="home";chat=null;lastWav=null;draft="";pendingRecording=null;notice=""}}
+    fun home(){if(!busy){page="home";chat=null;lastWav=null;draft="";pendingRecording=null;canResumeCall=false;heard="";spoken="";notice=""}}
     fun settings(){if(!busy){page="settings";notice=""}}
     fun new(mode:String){if(!busy){chat=archive.create(mode);page="chat";lastWav=null;notice=""}}
     fun open(id:String)=launch {chat=withContext(Dispatchers.IO){archive.load(id)};lastWav=null;page="chat"}
@@ -149,10 +149,10 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
                 val request = api.liveRequest(key)
                 for (model in models.take(3)) {
                     try {
-                session.run(request, model, language, { callStatus = it; avatarSpeaking = it == "Dots está respondendo" }, { user, ai ->
+                        session.run(request, model, language, { callStatus = it; avatarSpeaking = it == "Dots está respondendo" }, { user, ai ->
                             heard += user
                             spoken += ai
-                        }, ::saveCallTurn)
+                        }, ::saveCallTurn, chat?.messages.orEmpty())
                         break
                     } catch (e: LiveSetupRejected) {
                         if (model == models.take(3).last()) throw e
@@ -216,8 +216,9 @@ class DotsModel(app: Application, private val api: Gemini): AndroidViewModel(app
             error("O áudio temporário foi descartado. Faça outra gravação.")
         }
         val requestChat=current
-        val reply=generate { key, model -> api.reply(key,model,requestChat,lastWav,language) }
-        val done=current.copy(head=current.head.copy(updated=System.currentTimeMillis()),messages=current.messages+Message("model",reply))
+        val replyLanguage = language
+        val reply=generate { key, model -> api.reply(key,model,requestChat,lastWav,replyLanguage) }
+        val done=current.copy(head=current.head.copy(updated=System.currentTimeMillis()),messages=current.messages+Message("model",reply,replyLanguage))
         withContext(Dispatchers.IO){archive.save(done)}
         chat=done;lastWav=null
         refresh()

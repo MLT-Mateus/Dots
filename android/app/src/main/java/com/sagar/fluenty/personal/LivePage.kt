@@ -40,31 +40,31 @@ import androidx.lifecycle.LifecycleEventObserver
     val rows = messages.size + (if (vm.heard.isBlank()) 0 else 1) + (if (vm.spoken.isBlank()) 0 else 1)
     LaunchedEffect(rows) { if (rows > 0) list.scrollToItem(rows - 1) }
     Column(Modifier.fillMaxSize().padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        SpriteAvatar(vm.mouthLevel)
-        if (vm.inCall) {
-            Text(vm.callStatus, style = MaterialTheme.typography.titleLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
-            Text("Você pode falar a qualquer momento. O Dots interrompe a resposta quando detecta sua fala.")
-        } else {
-            Text("Conversa por voz", style = MaterialTheme.typography.headlineSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
-            Text("Escolha o idioma e toque em iniciar. Fale normalmente, sem gravar ou enviar mensagens.")
-            LanguagePicker(vm)
+        BoxWithConstraints(Modifier.weight(1f)) {
+            val portraitHeight = (maxHeight * 0.39f).coerceAtMost(230.dp)
+            Column {
+                SpriteAvatar(vm.mouthLevel, Modifier.height(portraitHeight))
+                LazyColumn(Modifier.fillMaxSize(), state = list, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (rows == 0) item { Text(if (vm.inCall) "Fale para iniciar ou interromper a resposta." else "A transcrição aparece aqui durante a chamada.") }
+                    items(messages) { LiveLine(it.role, it.text) }
+                    if (vm.heard.isNotBlank()) item { LiveLine("user", vm.heard) }
+                    if (vm.spoken.isNotBlank()) item { LiveLine("model", vm.spoken) }
+                }
+            }
         }
-        LazyColumn(Modifier.weight(1f), state = list, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(messages) { LiveLine(it.role, it.text) }
-            if (vm.heard.isNotBlank()) item { LiveLine("user", vm.heard) }
-            if (vm.spoken.isNotBlank()) item { LiveLine("model", vm.spoken) }
+        if (vm.inCall) Text(vm.callStatus, style = MaterialTheme.typography.titleMedium)
+        else Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Text("Idioma da chamada", Modifier.weight(1f))
+            LanguagePicker(vm)
         }
         when {
             vm.inCall -> Button(vm::stopCall, Modifier.fillMaxWidth()) { Text("Encerrar conversa") }
-            vm.canResumeCall -> Button(vm::startCall, Modifier.fillMaxWidth(), enabled = !vm.busy) {
-                Text("Retomar esta conversa")
-            }
             !vm.hasKey -> Button(vm::settings, Modifier.fillMaxWidth()) { Text("Configurar Gemini") }
             else -> Button({
                 if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) vm.startCall()
                 else permission.launch(Manifest.permission.RECORD_AUDIO)
             }, Modifier.fillMaxWidth(), enabled = !vm.configuring && !vm.busy) {
-                Text(if (messages.isEmpty()) "Começar a falar" else "Nova conversa por voz")
+                Text(if (vm.canResumeCall || messages.isNotEmpty()) "Retomar chamada" else "Começar a falar")
             }
         }
     }

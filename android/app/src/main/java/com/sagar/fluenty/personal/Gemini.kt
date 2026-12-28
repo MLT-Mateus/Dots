@@ -123,8 +123,8 @@ class Gemini(private val connect: (String) -> HttpURLConnection = { URL(it).open
             else -> "Responda exclusivamente em português brasileiro."
         }
         val prompt = when(chat.head.mode) {
-            "english" -> "You are a friendly English tutor. Converse in English. Gently correct mistakes and keep replies short."
-            "pronunciation" -> "Ajude-me a praticar pronúncia em inglês. Proponha uma palavra com fonemas. Quando receber áudio, descreva o que ouviu e dê uma avaliação breve em português. Não avalie áudio ausente."
+            "english" -> "Teach English. Give concise corrections in the selected response language and use English for practice examples."
+            "pronunciation" -> "Ajude a praticar pronúncia em inglês. Proponha uma palavra com fonemas. Quando receber áudio, descreva o que ouviu no idioma de resposta escolhido. Só avalie pronúncia se receber áudio."
             else -> "Você é Dots, meu assistente pessoal."
         } + " $forced"
         val history = chat.messages.takeLast(24).dropWhile { it.role != "user" }

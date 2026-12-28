@@ -19,6 +19,24 @@ import java.util.concurrent.CopyOnWriteArrayList
 class ConversationTest {
     @get:Rule val screen = createAndroidComposeRule<ComponentActivity>()
 
+    @Test fun lessonsOfferEditableStartersAndLiveCallShowsLanguageBeforeStarting() {
+        val vm = DotsModel(screen.activity.application)
+        val lifecycle = screen.activity.lifecycle
+        screen.setContent { PersonalDots(vm, lifecycle) }
+        screen.waitUntil(5000) { !vm.busy }
+        for ((mode, starter) in listOf("Praticar inglês" to "Praticar no restaurante", "Pronúncia" to "Pedir uma palavra")) {
+            screen.onNodeWithText(mode).performScrollTo().performClick()
+            screen.onNodeWithText(starter).performClick()
+            screen.onNode(hasSetTextAction()).assertTextContains(vm.draft)
+            assertTrue(vm.draft.isNotBlank() && vm.chat!!.messages.isEmpty())
+            screen.onNodeWithText("Voltar").performClick()
+            screen.waitUntil(5000) { !vm.busy }
+        }
+        screen.onNodeWithText("Voz ao vivo").performScrollTo().performClick()
+        screen.onNodeWithText("Idioma da chamada").assertIsDisplayed()
+        screen.onNodeWithText(if (vm.hasKey) "Começar a falar" else "Configurar Gemini").assertIsDisplayed()
+    }
+
     @Test fun recordingBecomesAnEditableDraftBeforeSending() {
         val app = screen.activity.application
         val fixture = "dots-instrumentation-only"
@@ -81,5 +99,16 @@ class ConversationTest {
         screen.onNodeWithText("Enviar").performClick()
         screen.waitUntil(20000) { vm.chat?.messages?.lastOrNull()?.text == "mensagem recebida" }
         assertEquals(listOf("catalogue","transcription","reply"), calls.toList())
+        val savedId = vm.chat!!.head.id
+        screen.onNodeWithText("Voltar").performClick()
+        screen.onNodeWithText("Histórico").performClick()
+        screen.waitUntil(5000) { !vm.busy && vm.entries.any { it.head.id == savedId } }
+        screen.onAllNodesWithText("texto revisado").onFirst().performClick()
+        screen.waitUntil(5000) { vm.chat?.head?.id == savedId }
+        screen.onNodeWithText("mensagem recebida").assertExists()
+        screen.onNodeWithText("Voltar").performClick()
+        screen.onAllNodesWithContentDescription("Excluir conversa: texto revisado").onFirst().performClick()
+        screen.onNodeWithText("Cancelar").performClick()
+        screen.onAllNodesWithText("texto revisado").onFirst().assertExists()
     }
 }
