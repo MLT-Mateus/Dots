@@ -4,7 +4,7 @@
 
 O atlas antigo foi removido: continha uma segunda boca no queixo e frames repetidos. As novas gerações também foram rejeitadas por inconsistências de grade, registro do corpo ou mudanças fora da face. Não há atlas de 100 sprites aprovado nesta revisão.
 
-`avatar.json` tem `reviewed: false`. O app apresenta somente `avatar_default.png`, a matriz derivada com boca fechada, sem desenhar olhos ou bocas por cima. A animação visual permanece desabilitada até existir arte válida. `avatar_matrix_source.png` preserva a imagem original fornecida pelo usuário.
+`avatar.json` tem `reviewed: false`. A chamada usa duas poses prontas. Em repouso exibe `avatar_default.png` e, quando o nível de reprodução atinge 0,045, exibe `avatar_matrix_source.png`, a imagem original com a boca aberta. A piscada depende de um atlas com poses de pálpebras.
 
 ## Contrato para um atlas aprovado
 

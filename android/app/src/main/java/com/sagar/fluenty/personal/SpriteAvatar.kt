@@ -27,7 +27,10 @@ import kotlinx.coroutines.delay
         spec?.let { context.resources.getIdentifier(it.image, "drawable", context.packageName) }
             ?.takeIf { it != 0 }
     }
-    val bitmap = ImageBitmap.imageResource(resource ?: R.drawable.avatar_default)
+    // Keep both registered portraits decoded across syllables.
+    val resting = ImageBitmap.imageResource(resource ?: R.drawable.avatar_default)
+    val speaking = if (resource == null) ImageBitmap.imageResource(R.drawable.avatar_matrix_source) else resting
+    val bitmap = if (level >= 0.045f) speaking else resting
     var eye by remember { mutableIntStateOf(0) }
     LaunchedEffect(spec, resource) {
         if (spec == null || resource == null) return@LaunchedEffect
